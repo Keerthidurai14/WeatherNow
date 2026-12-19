@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherNow | Live Weather Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">Weather<span>Now</span></div>
+
+        <nav class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#forecast">Forecast</a>
+            <a href="#explore">Explore</a>
+            <a href="#favourites">Favourites</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <main class="container" id="home">
+
+        <!-- Greeting -->
+        <section class="greeting-section">
+            <div>
+                <p class="greeting-label">YOUR DAILY WEATHER UPDATE</p>
+                <h1 id="greeting">Good evening!</h1>
+                <p id="greetingMessage">
+                    The day is winding down. How's the weather looking?
+                </p>
+            </div>
+
+            <div class="greeting-art art-day" id="greetingArt" aria-hidden="true">
+                <svg viewBox="0 0 170 120">
+                    <g class="g-sun">
+                        <g class="rays">
+                            <circle cx="112" cy="44" r="33" fill="none" stroke="#FBBF24" stroke-width="7" stroke-linecap="round" stroke-dasharray="3 9.57"/>
+                        </g>
+                        <circle cx="112" cy="44" r="22" fill="#FBBF24"/>
+                    </g>
+                    <g class="g-moon">
+                        <path d="M118 22 a24 24 0 1 0 16 42 a19 19 0 0 1 -16 -42 z" fill="#FDE68A"/>
+                    </g>
+                    <g class="g-stars" fill="#FDE68A">
+                        <circle class="star s1" cx="40" cy="26" r="2.4"/>
+                        <circle class="star s2" cx="150" cy="30" r="2"/>
+                        <circle class="star s3" cx="26" cy="62" r="1.8"/>
+                        <circle class="star s4" cx="146" cy="78" r="2.2"/>
+                    </g>
+                    <g class="g-cloud">
+                        <circle cx="58" cy="80" r="16"/>
+                        <circle cx="80" cy="68" r="22"/>
+                        <circle cx="106" cy="78" r="17"/>
+                        <rect x="58" y="78" width="48" height="18" rx="9"/>
+                    </g>
+                    <g class="g-rain" stroke="#4AA8F0" stroke-width="3" stroke-linecap="round">
+                        <line class="drop d1" x1="78" y1="100" x2="74" y2="110"/>
+                        <line class="drop d2" x1="92" y1="100" x2="88" y2="110"/>
+                        <line class="drop d3" x1="106" y1="100" x2="102" y2="110"/>
+                        <line class="drop d4" x1="120" y1="100" x2="116" y2="110"/>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Search -->
+        <section class="search-section">
+            <div class="search-box">
+                <span>📍</span>
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search for a place..."
+                    autocomplete="off"
+                >
+                <button id="searchBtn">Search</button>
+            </div>
+            <p id="searchError" class="error-message"></p>
+        </section>
+
+        <!-- Current Weather -->
+        <section class="weather-hero" id="currentWeather">
+            <div class="weather-location">
+                <div>
+                    <p class="section-label">CURRENT WEATHER</p>
+                    <h2 id="cityName">Search for a city</h2>
+                    <p id="weatherDate">Your weather starts here</p>
+                </div>
+                <span id="weatherIcon">🌤️</span>
+            </div>
+
+            <div class="temperature-area">
+                <h2 id="temperature">--°</h2>
+                <div>
+                    <h3 id="weatherCondition">Waiting for location</h3>
+                    <p id="feelsLike">Feels like --°</p>
+                </div>
+            </div>
+
+            <div class="weather-summary">
+                <div>
+                    <span>💧</span>
+                    <p>Humidity</p>
+                    <strong id="humidity">--%</strong>
+                </div>
+                <div>
+                    <span>💨</span>
+                    <p>Wind speed</p>
+                    <strong id="windSpeed">-- km/h</strong>
+                </div>
+                <div>
+                    <span>👁️</span>
+                    <p>Visibility</p>
+                    <strong id="visibility">-- km</strong>
+                </div>
+                <div>
+                    <span>🌡️</span>
+                    <p>Pressure</p>
+                    <strong id="pressure">-- hPa</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Air Quality and UV -->
+        <section class="details-section">
+            <div class="detail-card">
+                <span>🌿</span>
+                <p>Air Quality Index</p>
+                <h3 id="aqi">--</h3>
+                <small id="aqiStatus">Waiting for data</small>
+            </div>
+
+            <div class="detail-card">
+                <span>☀️</span>
+                <p>UV Index</p>
+                <h3 id="uvIndex">--</h3>
+                <small id="uvStatus">Waiting for data</small>
+            </div>
+
+            <div class="detail-card">
+                <span>🌅</span>
+                <p>Sunrise</p>
+                <h3 id="sunrise">--:--</h3>
+            </div>
+
+            <div class="detail-card">
+                <span>🌇</span>
+                <p>Sunset</p>
+                <h3 id="sunset">--:--</h3>
+            </div>
+        </section>
+
+        <!-- Hourly Forecast -->
+        <section class="content-section" id="forecast">
+            <div class="section-heading">
+                <h2>Hourly Forecast</h2>
+                <span>Next 24 hours</span>
+            </div>
+
+            <div class="hourly-list" id="hourlyForecast">
+                <p>Search for a place to view the hourly forecast.</p>
+            </div>
+        </section>
+
+        <!-- Five Day Forecast -->
+        <section class="content-section">
+            <div class="section-heading">
+                <h2>5-Day Forecast</h2>
+                <span>Upcoming weather</span>
+            </div>
+
+            <div class="daily-list" id="dailyForecast">
+                <p>Your forecast will appear here.</p>
+            </div>
+        </section>
+
+        <!-- Weather Tips -->
+        <section class="content-section tips-section">
+            <div class="section-heading">
+                <h2>Weather Tips for You</h2>
+                <span>Just for today's conditions</span>
+            </div>
+
+            <div class="tips-container" id="weatherTips">
+                <p>Weather-based tips will appear after your search.</p>
+            </div>
+        </section>
+
+        <!-- Rainbow Alert -->
+        <section class="rainbow-card inactive" id="rainbowAlert">
+            <div class="rainbow-text">
+                <p class="section-label">SPECIAL WEATHER WATCH</p>
+                <h2>🌈 Rainbow Watch</h2>
+                <p id="rainbowMessage">
+                    Search for a place to check for rainbow-friendly conditions.
+                </p>
+            </div>
+            <div class="rainbow-arc" aria-hidden="true"></div>
+        </section>
+
+        <!-- Explore -->
+        <section class="content-section" id="explore">
+            <div class="section-heading">
+                <h2>Explore Places</h2>
+                <span>Discover the weather around you</span>
+            </div>
+            <div id="exploreContainer">
+                <p>Explore weather in different places.</p>
+            </div>
+        </section>
+
+        <!-- Favourites -->
+        <section class="content-section" id="favourites">
+            <div class="section-heading">
+                <h2>Saved Places ♡</h2>
+            </div>
+            <div id="favouritesContainer">
+                <p>Your favourite cities will appear here.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <a href="#home">⌂<span>Home</span></a>
+        <a href="#forecast">☀<span>Forecast</span></a>
+        <a href="#explore">◎<span>Explore</span></a>
+        <a href="#favourites">♡<span>Saved</span></a>
+    </nav>
+
+    <footer id="about">
+        <p>WeatherNow | Your Weather, Your World.</p>
+        <small>Weather information is provided for general guidance.</small>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
